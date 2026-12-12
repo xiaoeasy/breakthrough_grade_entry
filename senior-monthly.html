@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高中部－月考成績｜學生成績登記系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dept-senior">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="index.html">首頁</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="senior.html">高中部</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" aria-current="page">月考成績</span>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <nav class="subnav" aria-label="高中部子頁切換">
+          <a href="senior-monthly.html" class="subnav-link active" aria-current="page">月考成績</a>
+          <a href="senior-mock.html" class="subnav-link">模考成績</a>
+        </nav>
+        <span id="syncStatus" class="sync-badge">本機模式</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">高中部－月考成績登記</h1>
+        <p class="page-subtitle">輸入後按 <kbd>Enter</kbd> 自動跳下一欄，最後一欄按 <kbd>Enter</kbd> 或任意位置按 <kbd>Ctrl+Enter</kbd> 直接送出。成績欄皆為選填自由文字。</p>
+      </div>
+    </section>
+
+    <section class="card form-section" aria-label="成績登記表單">
+      <form id="gradeForm" autocomplete="off">
+        <input type="hidden" id="editingId" value="">
+
+        <div class="form-section-title">基本資料</div>
+        <div class="form-grid form-grid-basic">
+          <div class="form-group">
+            <label for="field_examPeriod">考試期別／名稱 <span class="opt-tag">選填</span></label>
+            <input type="text" id="field_examPeriod" name="examPeriod" placeholder="例：113上第一次段考">
+          </div>
+          <div class="form-group">
+            <label for="field_school">01. 就讀學校 <span class="req-star">*</span></label>
+            <input type="text" id="field_school" name="school" placeholder="例：台中一中、台中女中" required>
+          </div>
+          <div class="form-group">
+            <label for="field_grade">02. 就讀年級 <span class="req-star">*</span></label>
+            <input type="text" id="field_grade" name="grade" list="gradeOptions" placeholder="高一 / 高二 / 高三" required>
+            <datalist id="gradeOptions">
+              <option value="高一"></option>
+              <option value="高二"></option>
+              <option value="高三"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="field_studentName">03. 學生姓名 <span class="req-star">*</span></label>
+            <input type="text" id="field_studentName" name="studentName" placeholder="請輸入學生姓名" required>
+          </div>
+        </div>
+
+        <div class="form-section-title">各科成績（選填，可輸入數字或文字如 95.5、缺考）</div>
+        <div class="form-grid form-grid-scores">
+          <div class="form-group">
+            <label for="field_chinese">04. 國文成績</label>
+            <input type="text" id="field_chinese" name="chinese" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_english">05. 英文成績</label>
+            <input type="text" id="field_english" name="english" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_math">06. 數學成績</label>
+            <input type="text" id="field_math" name="math" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_biology">07. 生物成績</label>
+            <input type="text" id="field_biology" name="biology" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_physics">08. 物理成績</label>
+            <input type="text" id="field_physics" name="physics" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_chemistry">09. 化學成績</label>
+            <input type="text" id="field_chemistry" name="chemistry" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_earthSci">10. 地科成績</label>
+            <input type="text" id="field_earthSci" name="earthSci" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_history">11. 歷史成績</label>
+            <input type="text" id="field_history" name="history" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_geography">12. 地理成績</label>
+            <input type="text" id="field_geography" name="geography" class="score-input" placeholder="選填">
+          </div>
+          <div class="form-group">
+            <label for="field_civics">13. 公民成績</label>
+            <input type="text" id="field_civics" name="civics" class="score-input" placeholder="選填">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSubmit" class="btn btn-primary">儲存成績</button>
+          <button type="button" id="btnCancelEdit" class="btn btn-outline hidden">取消編輯</button>
+          <button type="button" id="btnResetForm" class="btn btn-outline">重設表單</button>
+          <div id="formMessage" class="form-message hidden" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card records-section" aria-label="已登記成績列表">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <h2 class="section-title">已登記紀錄</h2>
+          <span id="recordCount" class="badge-count">0 筆</span>
+        </div>
+        <div class="toolbar-right">
+          <select id="filterExamPeriod" aria-label="依考試期別篩選">
+            <option value="">全部考試期別</option>
+          </select>
+          <input type="search" id="searchInput" placeholder="搜尋學校、年級、姓名..." aria-label="關鍵字搜尋">
+          <button type="button" id="btnExportXlsx" class="btn btn-success btn-sm">下載 Excel (.xlsx)</button>
+          <button type="button" id="btnClearAll" class="btn btn-danger btn-sm">清除本頁全部</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="recordsTable" class="records-table">
+          <thead>
+            <tr>
+              <th>序號</th>
+              <th>考試期別</th>
+              <th>就讀學校</th>
+              <th>就讀年級</th>
+              <th>學生姓名</th>
+              <th>國文</th>
+              <th>英文</th>
+              <th>數學</th>
+              <th>生物</th>
+              <th>物理</th>
+              <th>化學</th>
+              <th>地科</th>
+              <th>歷史</th>
+              <th>地理</th>
+              <th>公民</th>
+              <th>數字總分</th>
+              <th>數字平均</th>
+              <th>登記時間</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/grade-page.js"></script>
+  <script>
+    window.GradePage && window.GradePage.init('senior_monthly');
+  </script>
+</body>
+</html>

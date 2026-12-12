@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國小部－學生成績登記系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dept-elementary">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <nav class="breadcrumb" aria-label="麵包屑導覽">
+        <a href="index.html">首頁</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">國小部</span>
+      </nav>
+      <div class="topbar-actions">
+        <span id="syncStatus" class="sync-badge">本機模式</span>
+        <button type="button" class="btn btn-success btn-sm" id="btnExportDept">下載國小部彙整 Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="page-header">
+      <div class="page-header-text">
+        <h1>國小部成績登記</h1>
+        <p class="page-subtitle">請選擇分校進入登記頁面，或直接下載各分校／國小部彙整 Excel 報表。</p>
+      </div>
+    </section>
+
+    <section class="card-grid dept-grid" aria-label="國小部分校選項">
+      <article class="card campus-card" data-page-key="elem_huiwen">
+        <div class="card-header">
+          <div>
+            <span class="card-tag">國小部</span>
+            <h2 class="card-title">惠文校</h2>
+          </div>
+          <span class="badge-count" data-count-for="elem_huiwen">0 筆</span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">登記欄位：就讀學校、就讀年級、學生姓名，以及國語、英文、數學、自然、社會、其他共 6 科成績。</p>
+        </div>
+        <div class="card-actions">
+          <a href="elementary-huiwen.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="elem_huiwen">下載本分校 Excel</button>
+        </div>
+      </article>
+
+      <article class="card campus-card" data-page-key="elem_xitun">
+        <div class="card-header">
+          <div>
+            <span class="card-tag">國小部</span>
+            <h2 class="card-title">西屯校</h2>
+          </div>
+          <span class="badge-count" data-count-for="elem_xitun">0 筆</span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">登記欄位：就讀學校、就讀年級、學生姓名，以及國語、英文、數學、自然、社會、其他共 6 科成績。</p>
+        </div>
+        <div class="card-actions">
+          <a href="elementary-xitun.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="elem_xitun">下載本分校 Excel</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/dept-page.js"></script>
+  <script>
+    window.DeptPage && window.DeptPage.init('elementary');
+  </script>
+</body>
+</html>

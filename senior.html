@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高中部｜學生成績登記系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dept-senior">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="index.html">首頁</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" aria-current="page">高中部</span>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <span id="syncStatus" class="sync-badge">本機模式</span>
+        <button type="button" class="btn btn-success btn-sm" id="btnExportDept">下載高中部彙整 Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">高中部成績登記</h1>
+        <p class="page-subtitle">請選擇要登記或檢視的考試類別，或直接下載單一類別／高中部彙整 Excel 報表。</p>
+      </div>
+    </section>
+
+    <section class="card-grid" aria-label="高中部考試類別">
+      <article class="card dept-card" data-page-key="senior_monthly">
+        <div class="card-header">
+          <h2 class="card-title">月考成績</h2>
+          <span class="badge-count" data-count-for="senior_monthly">0 筆</span>
+        </div>
+        <p class="card-desc">登記高中部各校段考／月考成績。支援純數字或文字自由輸入，自動統計數字總分與平均。</p>
+        <p class="card-meta">科目：國文、英文、數學、生物、物理、化學、地科、歷史、地理、公民（共 10 科）</p>
+        <div class="card-actions">
+          <a href="senior-monthly.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="senior_monthly">下載本類 Excel</button>
+        </div>
+      </article>
+
+      <article class="card dept-card" data-page-key="senior_mock">
+        <div class="card-header">
+          <h2 class="card-title">模考成績</h2>
+          <span class="badge-count" data-count-for="senior_mock">0 筆</span>
+        </div>
+        <p class="card-desc">登記高中部模擬考成績。可自由輸入原始分數或級分（如 15級分、頂標 等）。</p>
+        <p class="card-meta">科目：國文、英文、數學、自然、社會、其他（共 6 科）</p>
+        <div class="card-actions">
+          <a href="senior-mock.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="senior_mock">下載本類 Excel</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/dept-page.js"></script>
+  <script>
+    window.DeptPage && window.DeptPage.init('senior');
+  </script>
+</body>
+</html>

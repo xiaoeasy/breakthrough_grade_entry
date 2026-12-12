@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學生成績登記系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dept-portal">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title-group">
+        <h1>學生成績登記系統</h1>
+        <p class="page-subtitle">極簡高效率行政登打介面 · 離線可用 · 支援即時下載標準 Excel (.xlsx)</p>
+      </div>
+      <div class="header-actions">
+        <span id="syncStatus" class="sync-badge sync-local">本機模式（資料存於此瀏覽器）</span>
+        <button type="button" class="btn btn-success btn-sm" id="btnExportAll">一鍵下載全部門彙整 Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-bar" aria-label="系統總覽">
+      <div class="summary-stats">
+        <span>全系統已登記總筆數：<strong id="totalRecordCount" data-total-count>0 筆</strong></span>
+        <span>（匯出全部門 Excel 將自動包含 7 個分校／類別工作表）</span>
+      </div>
+      <div class="header-actions">
+        <span class="page-subtitle">各頁面支援 Enter 快速跳格與自由文字分數（如 95.5、A++、15級分）</span>
+      </div>
+    </section>
+
+    <section class="dept-grid" aria-label="部門入口選擇">
+      <!-- 國小部 -->
+      <article class="dept-card theme-elementary">
+        <div>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">國小部</h2>
+              <p class="card-desc">國語、英文、數學、自然、社會、其他</p>
+            </div>
+            <span class="badge-count" data-dept-count="elementary">0 筆</span>
+          </div>
+
+          <ul class="sub-list">
+            <li>
+              <a href="elementary-huiwen.html">惠文校</a>
+              <span class="badge-count" data-count-for="elem_huiwen">0 筆</span>
+            </li>
+            <li>
+              <a href="elementary-xitun.html">西屯校</a>
+              <span class="badge-count" data-count-for="elem_xitun">0 筆</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <a href="elementary.html" class="btn btn-dept">進入國小部</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-dept="elementary">下載國小部 Excel</button>
+        </div>
+      </article>
+
+      <!-- 國中部 -->
+      <article class="dept-card theme-junior">
+        <div>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">國中部</h2>
+              <p class="card-desc">國文、英文、數學、生物、理化、地科、歷史、地理、公民、其他</p>
+            </div>
+            <span class="badge-count" data-dept-count="junior">0 筆</span>
+          </div>
+
+          <ul class="sub-list">
+            <li>
+              <a href="junior-huiwen.html">惠文校</a>
+              <span class="badge-count" data-count-for="junior_huiwen">0 筆</span>
+            </li>
+            <li>
+              <a href="junior-daye.html">大業校</a>
+              <span class="badge-count" data-count-for="junior_daye">0 筆</span>
+            </li>
+            <li>
+              <a href="junior-xitun.html">西屯校</a>
+              <span class="badge-count" data-count-for="junior_xitun">0 筆</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <a href="junior.html" class="btn btn-dept">進入國中部</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-dept="junior">下載國中部 Excel</button>
+        </div>
+      </article>
+
+      <!-- 高中部 -->
+      <article class="dept-card theme-senior">
+        <div>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">高中部</h2>
+              <p class="card-desc">月考（10 科完整科目）／模考（國、英、數、自然、社會、其他）</p>
+            </div>
+            <span class="badge-count" data-dept-count="senior">0 筆</span>
+          </div>
+
+          <ul class="sub-list">
+            <li>
+              <a href="senior-monthly.html">月考成績</a>
+              <span class="badge-count" data-count-for="senior_monthly">0 筆</span>
+            </li>
+            <li>
+              <a href="senior-mock.html">模考成績</a>
+              <span class="badge-count" data-count-for="senior_mock">0 筆</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <a href="senior.html" class="btn btn-dept">進入高中部</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-dept="senior">下載高中部 Excel</button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>提示：預設為本機儲存模式，換電腦或多人共用前請先下載 Excel 備份，或依「雲端同步部署說明.md」設定 Google 試算表同步。</span>
+      <span>純前端離線架構 · 零外部相依</span>
+    </footer>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/dept-page.js"></script>
+  <script>
+    window.DeptPage && window.DeptPage.init('portal');
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中部 — 學生成績登記系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dept-junior">
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <nav class="breadcrumb" aria-label="麵包屑導覽">
+        <a href="index.html">首頁</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">國中部</span>
+      </nav>
+      <div class="topbar-actions">
+        <span id="syncStatus" class="sync-badge">本機模式</span>
+        <button type="button" class="btn btn-success btn-sm" id="btnExportDept">下載國中部彙整 Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-header">
+      <h1>國中部成績登記</h1>
+      <p class="page-subtitle">請選擇分校進入成績登打頁面，或直接下載單一分校與國中部彙整 Excel 報表。</p>
+    </section>
+
+    <section class="card-grid card-grid-3" aria-label="國中部各分校">
+      <article class="card dept-card" data-page-key="junior_huiwen">
+        <div class="card-header">
+          <h2 class="card-title">惠文校</h2>
+          <span class="badge-count" data-count-for="junior_huiwen">0 筆</span>
+        </div>
+        <p class="card-desc">國中部－惠文校學生成績登記（含國文、英文、數學、生物、理化、地科、歷史、地理、公民、其他）。</p>
+        <div class="card-actions">
+          <a href="junior-huiwen.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="junior_huiwen">下載本分校 Excel</button>
+        </div>
+      </article>
+
+      <article class="card dept-card" data-page-key="junior_daye">
+        <div class="card-header">
+          <h2 class="card-title">大業校</h2>
+          <span class="badge-count" data-count-for="junior_daye">0 筆</span>
+        </div>
+        <p class="card-desc">國中部－大業校學生成績登記（含國文、英文、數學、生物、理化、地科、歷史、地理、公民、其他）。</p>
+        <div class="card-actions">
+          <a href="junior-daye.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="junior_daye">下載本分校 Excel</button>
+        </div>
+      </article>
+
+      <article class="card dept-card" data-page-key="junior_xitun">
+        <div class="card-header">
+          <h2 class="card-title">西屯校</h2>
+          <span class="badge-count" data-count-for="junior_xitun">0 筆</span>
+        </div>
+        <p class="card-desc">國中部－西屯校學生成績登記（含國文、英文、數學、生物、理化、地科、歷史、地理、公民、其他）。</p>
+        <div class="card-actions">
+          <a href="junior-xitun.html" class="btn btn-primary">進入成績登記</a>
+          <button type="button" class="btn btn-outline btn-sm" data-export-key="junior_xitun">下載本分校 Excel</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/dept-page.js"></script>
+  <script>
+    window.DeptPage && window.DeptPage.init('junior');
+  </script>
+</body>
+</html>
