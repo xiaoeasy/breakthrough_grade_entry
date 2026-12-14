@@ -40,6 +40,9 @@
     var schoolEl = document.getElementById('field_school');
     var gradeEl = document.getElementById('field_grade');
     var studentNameEl = document.getElementById('field_studentName');
+    var classRankEl = document.getElementById('field_classRank');
+    var schoolRankEl = document.getElementById('field_schoolRank');
+    var otherRankEl = document.getElementById('field_otherRank');
     var btnSubmit = document.getElementById('btnSubmit');
     var btnCancelEdit = document.getElementById('btnCancelEdit');
     var btnResetForm = document.getElementById('btnResetForm');
@@ -87,6 +90,9 @@
         var el = document.getElementById('field_' + f.key);
         if (el) list.push(el);
       });
+      [classRankEl, schoolRankEl, otherRankEl].forEach(function (el) {
+        if (el) list.push(el);
+      });
       return list;
     }
 
@@ -101,7 +107,10 @@
         school: schoolEl ? schoolEl.value.trim() : '',
         grade: gradeEl ? gradeEl.value.trim() : '',
         studentName: studentNameEl ? studentNameEl.value.trim() : '',
-        scores: scores
+        scores: scores,
+        classRank: classRankEl ? classRankEl.value.trim() : '',
+        schoolRank: schoolRankEl ? schoolRankEl.value.trim() : '',
+        otherRank: otherRankEl ? otherRankEl.value.trim() : ''
       };
     }
 
@@ -114,6 +123,9 @@
         var el = document.getElementById('field_' + f.key);
         if (el) el.value = '';
       });
+      if (classRankEl) classRankEl.value = '';
+      if (schoolRankEl) schoolRankEl.value = '';
+      if (otherRankEl) otherRankEl.value = '';
     }
 
     function exitEditMode(keepExamPeriod) {
@@ -136,6 +148,9 @@
         var el = document.getElementById('field_' + f.key);
         if (el) el.value = scores[f.key] || '';
       });
+      if (classRankEl) classRankEl.value = rec.classRank || '';
+      if (schoolRankEl) schoolRankEl.value = rec.schoolRank || '';
+      if (otherRankEl) otherRankEl.value = rec.otherRank || '';
       if (btnSubmit) btnSubmit.textContent = '儲存修改';
       if (btnCancelEdit) btnCancelEdit.classList.remove('hidden');
       if (form) {
@@ -202,6 +217,7 @@
         schema.fields.forEach(function (f) {
           haystack.push(scores[f.key] || '');
         });
+        haystack.push(rec.classRank || '', rec.schoolRank || '', rec.otherRank || '');
         return haystack.join(' ').toLowerCase().indexOf(q) !== -1;
       });
     }
@@ -216,7 +232,7 @@
     function renderTable() {
       if (!recordsBody) return;
       var filtered = getFilteredRecords();
-      var totalCols = 5 + schema.fields.length + 4;
+      var totalCols = 5 + schema.fields.length + 7;
 
       if (recordCount) {
         if (filtered.length !== allRecords.length) {
@@ -264,6 +280,11 @@
         var stats = schemas.calcStats(rec, schema.fields);
         tr.appendChild(createCell(stats.totalText, 'col-total num-cell'));
         tr.appendChild(createCell(stats.averageText, 'col-avg num-cell'));
+        tr.appendChild(createCell(rec.classRank ? rec.classRank : '—', 'col-rank num-cell'));
+        tr.appendChild(createCell(rec.schoolRank ? rec.schoolRank : '—', 'col-rank num-cell'));
+        var otherRankVal = rec.otherRank || '';
+        var otherRankIsNum = schemas.isNumericScore(otherRankVal);
+        tr.appendChild(createCell(otherRankVal !== '' ? otherRankVal : '—', otherRankIsNum ? 'col-rank num-cell' : 'col-rank text-score'));
         tr.appendChild(createCell(formatDisplayTime(rec.createdAt), 'col-time'));
 
         var actionTd = document.createElement('td');

@@ -93,6 +93,22 @@
           </div>
         </div>
 
+        <div class="form-section-title">排名資訊（選填）</div>
+        <div class="form-grid form-grid-basic">
+          <div class="form-group">
+            <label for="field_classRank">班排名 <span class="opt-tag">選填</span></label>
+            <input type="number" id="field_classRank" name="classRank" min="1" step="1" inputmode="numeric" placeholder="選填數字">
+          </div>
+          <div class="form-group">
+            <label for="field_schoolRank">校排名 <span class="opt-tag">選填</span></label>
+            <input type="number" id="field_schoolRank" name="schoolRank" min="1" step="1" inputmode="numeric" placeholder="選填數字">
+          </div>
+          <div class="form-group">
+            <label for="field_otherRank">其他排名 <span class="opt-tag">選填</span></label>
+            <input type="text" id="field_otherRank" name="otherRank" placeholder="選填數字或文字">
+          </div>
+        </div>
+
         <div class="form-actions">
           <button type="submit" id="btnSubmit" class="btn btn-primary">儲存成績</button>
           <button type="button" id="btnCancelEdit" class="btn btn-outline hidden">取消編輯</button>
@@ -133,8 +149,11 @@
               <th>自然</th>
               <th>社會</th>
               <th>其他</th>
-              <th>數字總分</th>
-              <th>數字平均</th>
+              <th>總分</th>
+              <th>平均</th>
+              <th>班排名</th>
+              <th>校排名</th>
+              <th>其他排名</th>
               <th>登記時間</th>
               <th>操作</th>
             </tr>

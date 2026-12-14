@@ -444,11 +444,11 @@
       '03.學生姓名'
     ];
     fields.forEach(function (f) { headers.push(f.label); });
-    headers.push('數字總分', '數字平均', '登記時間');
+    headers.push('總分', '平均', '班排名', '校排名', '其他排名', '登記時間');
 
     var cols = [7, 18, 16, 13, 12];
     fields.forEach(function () { cols.push(11); });
-    cols.push(11, 11, 20);
+    cols.push(11, 11, 10, 10, 14, 20);
 
     var rows = [
       headers.map(function (h) { return { v: h, s: 'header' }; })
@@ -494,6 +494,9 @@
         v: numCount > 0 ? Math.round((numSum / numCount) * 100) / 100 : '',
         s: 'avg'
       });
+      row.push(scoreCell(rec && rec.classRank));
+      row.push(scoreCell(rec && rec.schoolRank));
+      row.push(scoreCell(rec && rec.otherRank));
       row.push({
         v: formatDateTime(rec && rec.createdAt),
         s: 'center'

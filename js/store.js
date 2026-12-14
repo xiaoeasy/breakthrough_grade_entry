@@ -80,6 +80,9 @@
       grade: String(src.grade || '').trim(),
       studentName: String(src.studentName || '').trim(),
       scores: scores,
+      classRank: String(src.classRank === undefined || src.classRank === null ? '' : src.classRank).trim(),
+      schoolRank: String(src.schoolRank === undefined || src.schoolRank === null ? '' : src.schoolRank).trim(),
+      otherRank: String(src.otherRank === undefined || src.otherRank === null ? '' : src.otherRank).trim(),
       createdAt: String(src.createdAt || '').trim() || new Date().toISOString(),
       updatedAt: String(src.updatedAt || '').trim() || ''
     };
